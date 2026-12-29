@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaías Alfaro, estudiante de Ciencias de la Computación</title>
+<meta name="description" content="Portafolio de Isaías Alfaro: sistemas, programación paralela y aprendizaje automático. Universidad de Costa Rica.">
+<meta property="og:title" content="Isaías Alfaro">
+<meta property="og:description" content="Sistemas, programación paralela y aprendizaje automático. Universidad de Costa Rica.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5c6b'/%3E%3Cpath d='M13 6h6v20h-6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Se decide el idioma antes de pintar para evitar parpadeos.
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang'), s = null;
+    try { s = localStorage.getItem('idioma'); } catch (e) {}
+    var l = q || s || (/^es/i.test(navigator.language) ? 'es' : 'en');
+    document.documentElement.lang = l === 'en' ? 'en' : 'es';
+  })();
+</script>
+</head>
+<body>
+<a class="saltar" href="#proyectos"><span lang="es">Ir a los proyectos</span><span lang="en">Skip to projects</span></a>
+
+<header class="barra">
+  <a class="marca" href="#inicio">Isaías Alfaro</a>
+  <nav>
+    <a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+    <a href="#experiencia"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
+    <a href="#cursos"><span lang="es">Cursos</span><span lang="en">Courses</span></a>
+    <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+  </nav>
+  <button id="idioma" type="button">EN</button>
+</header>
+
+<main id="inicio">
+<section class="presentacion">
+  <h1>Isaías Alfaro</h1>
+  <p class="puesto-actual"><span lang="es">Estudiante de Ciencias de la Computación en la Universidad de Costa Rica</span><span lang="en">Computer Science student at the University of Costa Rica</span></p>
+  <p class="resumen"><span lang="es">Trabajo sobre todo en C, C++ y Python: procesadores, un kernel, programas paralelos, sistemas distribuidos y modelos de lenguaje. También he desarrollado aplicaciones web completas con ASP.NET Core y React.</span><span lang="en">I work mostly in C, C++ and Python: processors, a kernel, parallel programs, distributed systems and language models. I have also built full web applications with ASP.NET Core and React.</span></p>
+  <p class="enlaces">
+    <a class="boton" href="mailto:isaiasalug2404@gmail.com"><span lang="es">Escribirme</span><span lang="en">Email me</span></a>
+    <a lang="es" href="Isaias_Alfaro_CV_es.pdf">Ver mi CV (PDF)</a><a lang="en" href="Isaias_Alfaro_CV_en.pdf">View my CV (PDF)</a>
+    <a href="https://github.com/IsaiasAlfa">GitHub</a>
+    <a href="https://www.linkedin.com/in/isaias-alfa">LinkedIn</a>
+  </p>
+</section>
+
+<section id="proyectos">
+  <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
+  <div class="rejilla">
+  <article class="proyecto principal">
+    <div class="imagen"><img src="imagenes/simics.webp" width="1270" height="566" loading="lazy" lang="es" alt="Salida de las pruebas: los ocho programas pasan y dejan los mismos registros en los dos procesadores"><img src="imagenes/simics.webp" width="1270" height="566" loading="lazy" lang="en" alt="Test output: all eight programs pass and leave the same registers on both processors"></div>
+    <div class="texto">
+      <h3><span lang="es">Dos procesadores RISC-V en Intel Simics</span><span lang="en">Two RISC-V processors on Intel Simics</span></h3>
+      <p><span lang="es">Un núcleo RV32I de ciclo único y otro segmentado en cuatro etapas, hechos en pareja para el curso de Arquitectura de Computadores, con base y revisión final de un equipo de Intel. Desarrollé el segmentado completo, con adelantamiento y descarte de instrucciones, además del ensamblador en Python y la prueba de estrés. Los dos pasan las ocho pruebas con registros idénticos.</span><span lang="en">A single-cycle RV32I core and a four-stage pipelined one, built in a pair for the Computer Architecture course, with a base and final review from an Intel team. I developed the entire pipelined core, with forwarding and flushing, plus the Python assembler and the stress test. Both pass all eight tests with identical registers.</span></p>
+      <p class="tec">C, Python, RISC-V, Intel Simics</p>
+      <a href="https://github.com/IsaiasAlfa/SIMICS_Project"><span lang="es">Ver el código</span><span lang="en">View code</span></a>
+    </div>
+  </article>
+  <article class="proyecto">
+    <div class="imagen"><img src="imagenes/calor.webp" width="780" height="520" loading="lazy" lang="es" alt="Temperatura de una placa de 520 por 780 celdas calculada por el programa"><img src="imagenes/calor.webp" width="780" height="520" loading="lazy" lang="en" alt="Temperature of a 520 by 780 cell plate computed by the program"></div>
+    <div class="texto">
+      <h3><span lang="es">Simulación paralela de transferencia de calor</span><span lang="en">Parallel heat transfer simulation</span></h3>
+      <p><span lang="es">Programé la simulación en versiones serial, Pthreads, OpenMP y MPI. La primera con hilos era 24 veces más lenta que la serial. Encontré la causa y la reduje de 1387,7 a 56,1 segundos con un equipo de hilos persistente, hasta quedar apenas por debajo de la serial optimizada (58,5 s).</span><span lang="en">I built the simulation in serial, Pthreads, OpenMP and MPI versions. The first threaded one was 24 times slower than the serial one. I found the cause and cut it from 1387.7 to 56.1 seconds with a persistent thread team, just under the optimized serial version (58.5 s).</span></p>
+      <p class="tec">C, C++, Pthreads, OpenMP, MPI, Callgrind</p>
+      <a href="https://github.com/IsaiasAlfa/concurrente25a-isaias_alfaro/tree/main/homeworks"><span lang="es">Ver el código</span><span lang="en">View code</span></a>
+    </div>
+  </article>
+  <article class="proyecto">
+    <div class="imagen"><img src="imagenes/hospital.webp" width="1200" height="800" loading="lazy" lang="es" alt="Panel de administración con cuatro nodos activos y el de respaldo hibernando"><img src="imagenes/hospital.webp" width="1200" height="800" loading="lazy" lang="en" alt="Admin panel with four active nodes and the backup node hibernating"></div>
+    <div class="texto">
+      <h3><span lang="es">Sistema hospitalario distribuido</span><span lang="en">Distributed hospital system</span></h3>
+      <p><span lang="es">Expedientes médicos repartidos entre nodos que se comunican por TCP. En un equipo de cuatro, escribí la primera versión del intermediario TCP, la mayor parte del cliente en Qt6, el panel de estado de los nodos y el cifrado de las reglas del firewall.</span><span lang="en">Medical records spread across nodes that talk over TCP. On a team of four, I wrote the first version of the TCP relay, most of the Qt6 client, the node status panel, and the encryption of the firewall rules.</span></p>
+      <p class="tec"><span lang="es">C++, Qt6, sockets POSIX, OpenSSL</span><span lang="en">C++, Qt6, POSIX sockets, OpenSSL</span></p>
+      <a href="https://github.com/IsaiasAlfa/sistema_hospitalario_distribuido"><span lang="es">Ver el código</span><span lang="en">View code</span></a>
+    </div>
+  </article>
+  <article class="proyecto">
+    <div class="imagen"><img src="imagenes/cines.webp" width="1080" height="720" loading="lazy" lang="es" alt="Selección de asientos con dos asientos elegidos en la fila D"><img src="imagenes/cines.webp" width="1080" height="720" loading="lazy" lang="en" alt="Seat selection with two chosen seats in row D"></div>
+    <div class="texto">
+      <h3>Cines Aurora</h3>
+      <p><span lang="es">Sitio web para una cadena de cines, desarrollado entre tres personas. Me encargué de las películas, la autenticación con JWT y Google, la selección de asientos, los pagos y las devoluciones. También configuré las pruebas automáticas en GitHub Actions.</span><span lang="en">A website for a cinema chain, built by a team of three. I handled movies, authentication with JWT and Google, seat selection, payments and refunds. I also set up the automated tests in GitHub Actions.</span></p>
+      <p class="tec">React, Node.js, Express, Oracle, OCI</p>
+      <a href="https://github.com/IsaiasAlfa/cines_aurora"><span lang="es">Ver el código</span><span lang="en">View code</span></a>
+    </div>
+  </article>
+  <article class="proyecto">
+    <div class="imagen"><table class="metricas"><caption><span lang="es">Validación por época</span><span lang="en">Validation by epoch</span></caption><thead><tr><th scope="col"><span lang="es">Época</span><span lang="en">Epoch</span></th><th scope="col"><span lang="es">Exactitud</span><span lang="en">Accuracy</span></th><th scope="col">F1</th></tr></thead><tbody><tr><th scope="row">1</th><td><span lang="es">87,2 %</span><span lang="en">87.2%</span></td><td><span lang="es">85,3 %</span><span lang="en">85.3%</span></td></tr><tr><th scope="row">2</th><td><span lang="es">90,8 %</span><span lang="en">90.8%</span></td><td><span lang="es">89,9 %</span><span lang="en">89.9%</span></td></tr><tr><th scope="row">3</th><td><span lang="es">92,1 %</span><span lang="en">92.1%</span></td><td><span lang="es">91,3 %</span><span lang="en">91.3%</span></td></tr></tbody></table></div>
+    <div class="texto">
+      <h3><span lang="es">Detección de toxicidad en español</span><span lang="en">Toxicity detection in Spanish</span></h3>
+      <p><span lang="es">Proyecto personal: ajusté un modelo BERT en español con 67 924 ejemplos. Funciona bien con tuits políticos y falla fuera de ese dominio, y así lo documenté.</span><span lang="en">A personal project: I fine-tuned a Spanish BERT model on 67,924 examples. It works well on political tweets and fails outside that domain, and I documented it that way.</span></p>
+      <p class="tec">Python, PyTorch, Hugging Face Transformers</p>
+      <a href="https://github.com/IsaiasAlfa/beto-toxicity-detection-es"><span lang="es">Ver el código</span><span lang="en">View code</span></a>
+    </div>
+  </article>
+  <article class="proyecto sin-imagen">
+    <div>
+      <h3><span lang="es">Kernel de sistema operativo</span><span lang="en">Operating system kernel</span></h3>
+      <p class="tec"><span lang="es">C, C++, ensamblador x86 (NASM), GRUB, QEMU</span><span lang="en">C, C++, x86 assembly (NASM), GRUB, QEMU</span></p>
+      <a href="https://github.com/IsaiasAlfa/kernel_sistemas_operativos"><span lang="es">Ver el código</span><span lang="en">View code</span></a>
+    </div>
+    <p><span lang="es">Proyecto del curso de Sistemas Operativos, en un equipo de cinco. Me encargué del arranque: pasamos de un cargador propio de 16 bits a un kernel en C que inicia con GRUB y Multiboot. Para el simulador de memoria virtual escribí el TLB, de 32 entradas y con reemplazo LRU en tiempo constante. También programé parte de un sistema de archivos FAT simulado.</span><span lang="en">A project for the Operating Systems course, on a team of five. I handled booting: we moved from a custom 16-bit bootloader to a C kernel that starts through GRUB and Multiboot. For the virtual memory simulator I wrote the TLB, with 32 entries and constant-time LRU replacement. I also wrote part of a simulated FAT filesystem.</span></p>
+  </article>
+  </div>
+  <p class="otros"><span lang="es">También hice</span><span lang="en">I also made</span> <a href="https://github.com/IsaiasAlfa/Genetic_Art_Generative"><span lang="es">arte con un algoritmo genético</span><span lang="en">art with a genetic algorithm</span></a>.</p>
+</section>
+
+<section id="experiencia">
+  <h2><span lang="es">Experiencia</span><span lang="en">Experience</span></h2>
+  <div class="puesto">
+    <p class="fecha"><span lang="es">Agosto a noviembre de 2026</span><span lang="en">August to November 2026</span></p>
+    <div>
+      <h3><span lang="es">Asistente del curso de Inteligencia Artificial</span><span lang="en">Teaching assistant, Artificial Intelligence</span></h3>
+      <p class="lugar"><span lang="es">Escuela de Ciencias de la Computación e Informática, UCR</span><span lang="en">School of Computer Science and Informatics, UCR</span></p>
+      <p><span lang="es">Atendí a 20 estudiantes en horas de consulta y califiqué sus tareas de Python y Excel con comentarios escritos.</span><span lang="en">I supported 20 students during office hours and graded their Python and Excel assignments with written feedback.</span></p>
+    </div>
+  </div>
+  <div class="puesto">
+    <p class="fecha"><span lang="es">Marzo a junio de 2026</span><span lang="en">March to June 2026</span></p>
+    <div>
+      <h3><span lang="es">Asistente de la oficina de TI</span><span lang="en">IT office assistant</span></h3>
+      <p class="lugar"><span lang="es">Centro de Electroquímica y Energía Química (CELEQ), UCR</span><span lang="en">Center for Electrochemistry and Chemical Energy (CELEQ), UCR</span></p>
+      <p><span lang="es">Fui el único desarrollador de una aplicación web en ASP.NET Core diseñada para reemplazar un sistema heredado y los registros a mano del laboratorio. Hice los módulos de cotización, recepción de muestras, transferencia, redacción de resultados (uno para cada laboratorio) y envío a firma de la dirección sobre un mismo modelo de datos, para no volver a digitar la información en cada etapa. También di soporte a los equipos, la red y el personal. Aprendí C# por mi cuenta para hacer la aplicación.</span><span lang="en">I was the sole developer of an ASP.NET Core web application designed to replace a legacy system and the lab's handwritten records. I built the modules for quotations, sample reception, transfer, writing results (one for each laboratory) and sending them to the director for signature on one shared data model, so information is not typed again at each stage. I also supported the equipment, network and staff. I taught myself C# to build the application.</span></p>
+    </div>
+  </div>
+  <div class="puesto">
+    <p class="fecha"><span lang="es">Marzo de 2025 a febrero de 2026</span><span lang="en">March 2025 to February 2026</span></p>
+    <div>
+      <h3><span lang="es">Profesor voluntario de Matemática</span><span lang="en">Volunteer math teacher</span></h3>
+      <p class="lugar"><span lang="es">Trabajo Comunal Universitario, UCR</span><span lang="en">University community service program, UCR</span></p>
+      <p><span lang="es">Di clases a 14 estudiantes de un colegio técnico durante un año lectivo.</span><span lang="en">I taught 14 students at a technical high school for a full school year.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="cursos">
+  <h2><span lang="es">Cursos</span><span lang="en">Courses</span></h2>
+  <div class="columnas">
+    <div>
+      <h3><span lang="es">En la universidad</span><span lang="en">At university</span></h3>
+      <p class="lugar"><span lang="es">Bachillerato en Ciencias de la Computación, UCR. Graduación prevista: abril de 2028.</span><span lang="en">Bachelor's in Computer Science, UCR. Expected graduation: April 2028.</span></p>
+      <ul id="cursos-universidad"></ul>
+    </div>
+    <div id="bloque-propios">
+      <h3><span lang="es">Por mi cuenta</span><span lang="en">On my own</span></h3>
+      <ul id="cursos-propios"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="reconocimiento">
+  <h2><span lang="es">Reconocimiento</span><span lang="en">Award</span></h2>
+  <div class="puesto">
+    <p class="fecha">2018</p>
+    <div>
+      <h3><span lang="es">Finalista nacional, Olimpiada Costarricense de Matemática</span><span lang="en">National finalist, Costa Rican Mathematics Olympiad</span></h3>
+      <p><span lang="es">Participé en OLCOMA de 2017 a 2019.</span><span lang="en">I competed in OLCOMA from 2017 to 2019.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <h2><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
+  <p><a href="mailto:isaiasalug2404@gmail.com">isaiasalug2404@gmail.com</a></p>
+  <p class="lugar"><span lang="es">San José, Costa Rica. Hablo español e inglés (B2, programa de Inglés Avanzado de la UCR).</span><span lang="en">San José, Costa Rica. I speak Spanish and English (B2, UCR Advanced English program).</span></p>
+</section>
+</main>
+
+<script src="cursos.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
