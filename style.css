@@ -80,7 +80,7 @@ th { font-weight: 500; text-align: left; }
 /* Experiencia y cursos */
 .puesto { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .2rem 2.25rem; }
 .puesto + .puesto { margin-top: 2rem; }
-.puesto div p:last-child { margin-top: .45rem; max-width: 68ch; }
+.puesto div p:not(.lugar) { margin-top: .45rem; max-width: 68ch; }
 .columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2rem 2.25rem; }
 .columnas ul { list-style: none; padding: 0; margin-top: .8rem; }
 .columnas li { padding: .2rem 0; }
